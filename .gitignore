@@ -85,3 +85,24 @@ __pycache__/
 htmlcov/
 
 PLAN.md
+
+# Contract build products and local deployment state
+contracts/out/
+contracts/cache/
+contracts/artifacts/
+contracts/broadcast/
+deployments/local*.json
+apps/web/next-env.d.ts
+playwright-report/
+test-results/
+contracts/broadcast/
+apps/web/.next-e2e/
+
+# Local credentials and deployment secrets
+.env*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore

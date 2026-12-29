@@ -1,33 +1,50 @@
-name: CI
-
-on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
-
+name: Verify
+on: [push, pull_request]
+permissions:
+  contents: read
 jobs:
-  build:
+  verify:
     runs-on: ubuntu-latest
-
     steps:
-      - uses: actions/checkout@v4
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          node-version: 20
-
-      # Uncomment and adjust the steps below to match your project's setup
-
-      # - name: Install dependencies
-      #   run: npm ci
-
-      # - name: Lint
-      #   run: npm run lint
-
-      # - name: Run tests
-      #   run: npm test
-
-      # - name: Build
-      #   run: npm run build
+          fetch-depth: 0
+      - name: Check for credentials
+        run: python3 scripts/check-secrets.py --history
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+      - name: Install pnpm
+        run: npm install -g pnpm@10.6.3
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm format:check
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm exec tsc --noEmit -p apps/web
+      - run: pnpm test
+      - run: pnpm contracts:compile
+      - name: Install Foundry
+        run: |
+          base=https://github.com/foundry-rs/foundry/releases/download/v1.11.0
+          file=foundry_v1.11.0_linux_amd64
+          curl -fsSLO "$base/$file.tar.gz"
+          curl -fsSLO "$base/$file.sha256"
+          sha256sum -c "$file.sha256"
+          mkdir -p "$RUNNER_TEMP/foundry"
+          tar -xzf "$file.tar.gz" -C "$RUNNER_TEMP/foundry"
+          echo "$RUNNER_TEMP/foundry" >> "$GITHUB_PATH"
+      - name: Foundry tests
+        working-directory: contracts
+        run: |
+          forge fmt --check
+          forge test
+      - name: Local chain integration
+        run: bash scripts/ci-chain.sh
+      - name: Slither
+        run: |
+          python3 -m pip install slither-analyzer==0.11.6
+          slither contracts --compile-force-framework foundry --exclude-dependencies --fail-high
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Browser and local chain tests
+        run: bash scripts/e2e-chain.sh
+      - run: pnpm build

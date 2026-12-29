@@ -1,46 +1,31 @@
-## Contributing
+# Contributing
 
-We welcome contributions of all kinds to improve this project! Here's how you can get involved:
+Contributions to Commons are welcome. Read the [code of conduct](CODE_OF_CONDUCT.md) before participating.
 
-1. **Fork the Repository**: Start by forking the repository to your GitHub account.
+## Development
 
-2. **Clone Your Fork**: Clone the forked repository to your local machine:
+Install Node.js 22, pnpm 10.6.3 and Foundry 1.11.0. Follow the [quick start](README.md#quick-start) to run the local application and Anvil chain.
 
-   ```bash
-   git clone <repo_url>
-   cd repo_dir
-   ```
+Before submitting changes, run the relevant checks from the repository root.
 
-3. **Create a Branch**: Create a new branch for your feature or bug fix:
+```sh
+pnpm install --frozen-lockfile
+pnpm format:check
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm contracts:compile
+bash scripts/ci-chain.sh
+```
 
-   ```bash
-   git checkout -b feature-name
-   ```
+For browser checks, install Chromium with `pnpm exec playwright install chromium` and run `bash scripts/e2e-chain.sh`. Solidity tests run with `forge test` from `contracts/`.
 
-4. **Make Changes**: Make your changes to the codebase. Be sure to follow existing code style and conventions.
+## Submitting changes
 
-5. **Commit Changes**: Commit your changes with a clear and descriptive message:
+Open an issue to discuss substantial changes. Submit a pull request describing the problem, the solution and the checks performed. Include tests for behavior changes and update documentation when behavior or setup changes. Use descriptive Conventional Commit messages.
 
-   ```bash
-   git commit -m "Add detailed description of the changes"
-   ```
+Report vulnerabilities privately as described in the [security policy](.github/SECURITY.md). Never include credentials or private keys in issues, commits or pull requests.
 
-6. **Push Changes**: Push your changes to your fork:
+## Credential checks
 
-   ```bash
-   git push origin feature-name
-   ```
-
-7. **Submit a Pull Request**: Open a pull request from your branch to the main repository's branch. Include a detailed description of your changes and the problem they solve.
-
-8. **Review and Feedback**: Participate in the review process. Make any requested changes, and your contribution will be merged!
-
-### Guidelines
-
-- Ensure your code follows the existing style and conventions.
-- Include tests for any new functionality or bug fixes.
-- Write clear, concise commit messages and pull request descriptions.
-
-### Issues
-
-Feel free to report bugs or suggest enhancements by creating an issue. Be sure to include detailed information about the problem and, if possible, steps to reproduce it.
+Run `python3 scripts/check-secrets.py --history` to check release files and reachable Git history for common credential formats. The check reports locations without printing values. It cannot detect every secret. Review changes manually and use your organization's secret scanner where available.
