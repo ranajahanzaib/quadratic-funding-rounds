@@ -1,0 +1,11 @@
+{
+  "name": "@qf/merkle-distribution",
+  "version": "1.0.0",
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@openzeppelin/merkle-tree": "1.0.8",
+    "viem": "2.58.14"
+  },
+  "license": "MIT"
+}

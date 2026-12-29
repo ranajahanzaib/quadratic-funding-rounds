@@ -1,0 +1,32 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
+  "formatter": {
+    "enabled": false
+  },
+  "assist": {
+    "enabled": false
+  },
+  "files": {
+    "includes": [
+      "apps/web/app/**/*.ts",
+      "apps/web/app/**/*.tsx",
+      "packages/**/*.ts",
+      "packages/**/*.tsx",
+      "scripts/*.ts",
+      "e2e/*.ts",
+      "*.config.ts",
+      "!**/node_modules/**",
+      "!**/.next/**",
+      "!**/generated/**"
+    ]
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended",
+      "style": {
+        "useTemplate": "off"
+      }
+    }
+  }
+}

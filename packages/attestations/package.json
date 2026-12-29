@@ -1,0 +1,10 @@
+{
+  "name": "@qf/attestations",
+  "version": "1.0.0",
+  "type": "module",
+  "exports": "./src.ts",
+  "dependencies": {
+    "viem": "2.58.14"
+  },
+  "license": "MIT"
+}

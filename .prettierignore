@@ -1,0 +1,10 @@
+node_modules
+.next
+contracts/lib
+contracts/out
+contracts/cache
+contracts/artifacts
+packages/contract-abis/generated
+contracts/test/merkle-fixture.json
+pnpm-lock.yaml
+deployments

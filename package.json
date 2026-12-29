@@ -1,0 +1,37 @@
+{
+  "name": "quadratic-funding-rounds",
+  "private": true,
+  "packageManager": "pnpm@10.6.3",
+  "scripts": {
+    "dev": "pnpm --filter web dev",
+    "build": "pnpm --filter web build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "qf": "tsx scripts/qf.ts",
+    "contracts:compile": "node scripts/compile.cjs",
+    "e2e": "playwright test",
+    "seed": "tsx scripts/seed.mjs",
+    "deploy": "tsx scripts/deploy.mjs",
+    "format:check": "prettier --check \"apps/web/**/*.{ts,tsx,css,mjs,json}\" \"packages/**/*.{ts,json}\" \"scripts/*.{ts,mjs,cjs}\" \"e2e/*.ts\" \"*.config.ts\" \"*.config.mts\" package.json README.md .github/workflows/ci.yml",
+    "lint": "biome lint apps/web/app packages scripts e2e *.config.ts *.config.mts --error-on-warnings"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@biomejs/biome": "2.6.11",
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
+    "prettier": "^3.10.3",
+    "tsx": "4.23.16",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  },
+  "dependencies": {
+    "@qf/attestations": "workspace:^",
+    "@qf/chain-indexer": "workspace:^",
+    "@qf/matching-engine": "workspace:^",
+    "@qf/merkle-distribution": "workspace:^",
+    "@qf/shared": "workspace:^",
+    "viem": "2.58.14"
+  },
+  "license": "MIT"
+}

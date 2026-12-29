@@ -1,0 +1,11 @@
+{
+  "name": "@qf/contract-abis",
+  "version": "1.0.0",
+  "type": "module",
+  "exports": {
+    "./round": "./generated/QuadraticFundingRound.json",
+    "./factory": "./generated/RoundFactory.json",
+    "./gate": "./generated/AttestationGate.json"
+  },
+  "license": "MIT"
+}
