@@ -1,0 +1,86 @@
+[
+  {
+    "name": "Community Library Digitization",
+    "description": "Digitizes local library collections and makes historical records searchable for residents.",
+    "image": "/demo/images/community-library-digitization.svg",
+    "links": [],
+    "uri": "/demo/projects/community-library-digitization.json"
+  },
+  {
+    "name": "Open Transit Data",
+    "description": "Publishes accessible transit schedules and route data for community mapping tools.",
+    "image": "/demo/images/open-transit-data.svg",
+    "links": [],
+    "uri": "/demo/projects/open-transit-data.json"
+  },
+  {
+    "name": "Neighborhood Repair Collective",
+    "description": "Maintains a shared repair directory and supports community repair workshops.",
+    "image": "/demo/images/neighborhood-repair-collective.svg",
+    "links": [],
+    "uri": "/demo/projects/neighborhood-repair-collective.json"
+  },
+  {
+    "name": "Public Domain Archive",
+    "description": "Preserves public domain documents with searchable descriptions and open downloads.",
+    "image": "/demo/images/public-domain-archive.svg",
+    "links": [],
+    "uri": "/demo/projects/public-domain-archive.json"
+  },
+  {
+    "name": "Community Mesh Network",
+    "description": "Documents community network coverage and maintains shared connectivity resources.",
+    "image": "/demo/images/community-mesh-network.svg",
+    "links": [],
+    "uri": "/demo/projects/community-mesh-network.json"
+  },
+  {
+    "name": "Open Educational Resources",
+    "description": "Publishes reusable learning materials and translations for local educators.",
+    "image": "/demo/images/open-educational-resources.svg",
+    "links": [],
+    "uri": "/demo/projects/open-educational-resources.json"
+  },
+  {
+    "name": "Local Accessibility Mapping",
+    "description": "Maps accessible entrances, paths and public facilities for neighborhood navigation.",
+    "image": "/demo/images/local-accessibility-mapping.svg",
+    "links": [],
+    "uri": "/demo/projects/local-accessibility-mapping.json"
+  },
+  {
+    "name": "Citizen Science Water Monitoring",
+    "description": "Coordinates public water quality observations and publishes community datasets.",
+    "image": "/demo/images/citizen-science-water-monitoring.svg",
+    "links": [],
+    "uri": "/demo/projects/citizen-science-water-monitoring.json"
+  },
+  {
+    "name": "Urban Tree Inventory",
+    "description": "Maintains an open inventory of street trees and their care needs.",
+    "image": "/demo/images/urban-tree-inventory.svg",
+    "links": [],
+    "uri": "/demo/projects/urban-tree-inventory.json"
+  },
+  {
+    "name": "Community Language Bank",
+    "description": "Collects community reviewed language resources for public services.",
+    "image": "/demo/images/community-language-bank.svg",
+    "links": [],
+    "uri": "/demo/projects/community-language-bank.json"
+  },
+  {
+    "name": "Open Civic Budget",
+    "description": "Makes local budget documents and spending data easier to explore.",
+    "image": "/demo/images/open-civic-budget.svg",
+    "links": [],
+    "uri": "/demo/projects/open-civic-budget.json"
+  },
+  {
+    "name": "Public Mapping Lab",
+    "description": "Maintains open maps of shared spaces and community facilities.",
+    "image": "/demo/images/public-mapping-lab.svg",
+    "links": [],
+    "uri": "/demo/projects/public-mapping-lab.json"
+  }
+]

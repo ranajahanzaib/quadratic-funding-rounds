@@ -1,0 +1,7 @@
+{
+  "name": "Open Transit Data",
+  "description": "Publishes accessible transit schedules and route data for community mapping tools.",
+  "image": "/demo/images/open-transit-data.svg",
+  "links": [],
+  "uri": "/demo/projects/open-transit-data.json"
+}
