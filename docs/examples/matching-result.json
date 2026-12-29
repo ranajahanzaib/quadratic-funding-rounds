@@ -1,0 +1,40 @@
+{
+  "version": "qf-fixed-v1",
+  "datasetHash": "5d0806543e678b14f7a06e8579f15d5e3220088cf3189ce2fb62baadc9255a12",
+  "canonical": [
+    {
+      "project": "a",
+      "contributor": "one",
+      "amount": "25"
+    },
+    {
+      "project": "a",
+      "contributor": "two",
+      "amount": "25"
+    },
+    {
+      "project": "b",
+      "contributor": "three",
+      "amount": "100"
+    }
+  ],
+  "projects": [
+    {
+      "project": "a",
+      "total": "50",
+      "contributors": 2,
+      "score": "50000000000000000000000000000000000000",
+      "allocation": "100",
+      "adjustment": "0"
+    },
+    {
+      "project": "b",
+      "total": "100",
+      "contributors": 1,
+      "score": "0",
+      "allocation": "0",
+      "adjustment": "0"
+    }
+  ],
+  "unallocated": "0"
+}
